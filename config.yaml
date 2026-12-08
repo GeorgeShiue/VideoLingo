@@ -11,18 +11,18 @@ display_language: "zh-CN"
 
 # API settings
 api:
-  key: 'YOUR_API_KEY'
-  base_url: 'https://api.openlux.ai/v1'
-  model: 'gpt-6-luna'
+  key: 'ollama'
+  base_url: 'http://localhost:11434/v1'
+  model: 'hf.co/unsloth/gemma-4-31B-it-GGUF:UD-IQ3_XXS'
   llm_support_json: false
 # *Number of LLM multi-threaded accesses, set to 1 if using local LLM
-max_workers: 4
+max_workers: 1
 
 # Language settings, written into the prompt, can be described in natural language
-target_language: '简体中文'
+target_language: '繁體中文（台灣用語）'
 
 # Whether to use Demucs for vocal separation before transcription
-demucs: false
+demucs: true
 
 whisper:
   # Recognition language ISO 639-1, or "auto"
@@ -56,7 +56,7 @@ whisper:
   mai_openrouter_api_key: ''
 
 # Whether to burn subtitles into the video
-burn_subtitles: true
+burn_subtitles: false
 
 ## ======================== Advanced Settings ======================== ##
 # *🔬 h264_nvenc GPU acceleration for ffmpeg, make sure your GPU supports it
@@ -86,20 +86,20 @@ subtitle:
     source:
       font_name: ''
       font_size: 15
-      font_color: '&HFFFFFF'
+      font_color: '&HE0F0B8'
       outline_color: '&H000000'
-      outline_width: 1
+      outline_width: 2
     translation:
       font_name: ''
       font_size: 17
-      font_color: '&H00FFFF'
+      font_color: '&HFFFFFF'
       outline_color: '&H000000'
-      outline_width: 1
-      back_color: '&H33000000'
+      outline_width: 2
+      back_color: '&HFF000000'
       margin_v: 27
 
 # *Summary length, set low to 2k if using local LLM
-summary_length: 8000
+summary_length: 2000
 
 # *Maximum number of words for the first rough cut, below 18 will cut too finely affecting translation, above 22 is too long and will make subsequent subtitle splitting difficult to align
 max_split_length: 20
@@ -108,7 +108,7 @@ max_split_length: 20
 reflect_translate: true
 
 # *Style of the translation in your own words, e.g. 'colloquial, short sentences'. Empty = no extra requirement
-translation_style: ''
+translation_style: '人稱代名詞的性別不明時，使用「你」或「你們」，不用「妳」或「妳們」。比喻與慣用語保留原本的意思，用自然的中文表達，不要自行推測或補充劇情。'
 
 # *Whether to pause after extracting professional terms and before translation, allowing users to manually adjust the terminology table output\log\terminology.json
 pause_before_translate: false

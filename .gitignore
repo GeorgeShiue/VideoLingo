@@ -180,3 +180,15 @@ videolingo_*.log
 /fonts/.*.part
 # The variable fonts put in fonts/ by hand to build them from without a network
 /fonts/NotoSans*wght*.ttf
+
+# fork: experiment outputs (large, and they hold third-party video, audio and transcripts)
+/experiments/runs/
+/experiments/review/
+/experiments/frozen/
+/experiments/judging/
+/experiments/screening/
+/experiments/queue_out/
+/experiments/*.out
+/experiments/*.err
+/experiments/*_log.txt
+/experiments/results/_t4_test/
