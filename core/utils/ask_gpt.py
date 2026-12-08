@@ -9,6 +9,7 @@ from openai import OpenAI
 from core.utils.config_utils import load_key
 from rich import print as rprint
 from core.utils.decorator import except_handler
+from core.utils import llm_hooks
 
 # ------------
 # cache gpt response
@@ -103,6 +104,7 @@ def parse_json_response(resp_content):
 # ------------
 
 @except_handler("GPT request failed", retry=5)
+@llm_hooks.log_attempt
 def ask_gpt(prompt, resp_type=None, valid_def=None, log_title="default"):
     api_key = get_api_key()
     # check cache
@@ -125,7 +127,8 @@ def ask_gpt(prompt, resp_type=None, valid_def=None, log_title="default"):
     )
     if response_format is not None:
         params["response_format"] = response_format
-    resp_raw = client.chat.completions.create(**params)
+    params.update(llm_hooks.extra_params(log_title, is_local_endpoint(base_url)))
+    resp_raw = llm_hooks.create(client, params)
 
     # process and return full result
     resp_content = resp_raw.choices[0].message.content
@@ -154,3 +157,5 @@ if __name__ == '__main__':
     
     result = ask_gpt("""test respond ```json\n{\"code\": 200, \"message\": \"success\"}\n```""", resp_type="json")
     rprint(f"Test json output result: {result}")
+
+# Modified in this fork: the three llm_hooks lines (hybrid thinking, exp.temperature, per-call logging). See docs/fork/README.md.
