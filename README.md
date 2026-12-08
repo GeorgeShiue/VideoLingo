@@ -1,3 +1,8 @@
+> [!NOTE]
+> **This is a personal fork of [Huanshere/VideoLingo](https://github.com/Huanshere/VideoLingo), not the official project.** It targets local Ollama models and Traditional Chinese (Taiwan) subtitles. Changes from upstream: [docs/fork/README.md](docs/fork/README.md).
+>
+> **這是 VideoLingo 的個人 fork，非官方版本。** 以本機 Ollama 模型產生繁體中文（台灣用語）雙語字幕；和官方版本的差異見 [docs/fork/README.md](docs/fork/README.md)。
+
 <div align="center">
 
 <img src="/docs/logo.png" alt="VideoLingo Logo" height="140">
